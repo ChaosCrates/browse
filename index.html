@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WooperStart 🫧</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        overflow: hidden;
+        transition: background 0.5s;
+    }
+
+    /* Animated background */
+    body::before {
+        content: "";
+        position: fixed;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, #0a0a2a, #003366, #001a33);
+        animation: moveBg 15s infinite linear;
+        z-index: -1;
+    }
+
+    @keyframes moveBg {
+        0% { transform: translate(0,0); }
+        50% { transform: translate(-25%, -25%); }
+        100% { transform: translate(0,0); }
+    }
+
+    .container {
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    input {
+        padding: 12px;
+        width: 300px;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px;
+        margin: 5px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .apps a {
+        display: inline-block;
+        margin: 10px;
+        padding: 10px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        text-decoration: none;
+        color: white;
+    }
+
+    .clock {
+        font-size: 30px;
+        margin: 20px;
+    }
+
+    textarea {
+        width: 300px;
+        height: 100px;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .widget {
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>WooperStart 🫧</h1>
+
+    <!-- Clock -->
+    <div class="clock" id="clock"></div>
+
+    <!-- Search -->
+    <input id="search" placeholder="Search the web...">
+    <br>
+    <button onclick="search('google')">Google</button>
+    <button onclick="search('bing')">Bing</button>
+
+    <!-- Apps -->
+    <div class="apps">
+        <a href="https://youtube.com">YouTube</a>
+        <a href="https://github.com">GitHub</a>
+        <a href="https://scratch.mit.edu">Scratch</a>
+        <a href="https://chat.openai.com">ChatGPT</a>
+    </div>
+
+    <!-- Notes -->
+    <div class="widget">
+        <h3>Notes 📌</h3>
+        <textarea id="notes"></textarea>
+    </div>
+
+    <!-- Random button -->
+    <div class="widget">
+        <button onclick="randomSite()">🎲 Random Site</button>
+    </div>
+
+    <!-- Wooper Clicker -->
+    <div class="widget">
+        <h3>Wooper Clicker 🫧</h3>
+        <p id="score">0</p>
+        <button onclick="clickWooper()">CLICK WOOPER</button>
+    </div>
+
+    <!-- Theme -->
+    <div class="widget">
+        <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+    </div>
+</div>
+
+<script>
+    // Clock
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("clock").innerText =
+            now.toLocaleTimeString() + " | " + now.toDateString();
+    }
+    setInterval(updateClock, 1000);
+
+    // Search
+    function search(engine) {
+        let q = document.getElementById("search").value;
+        if (!q) return;
+        if (engine === "google") {
+            window.location = "https://www.google.com/search?q=" + q;
+        } else {
+            window.location = "https://www.bing.com/search?q=" + q;
+        }
+    }
+
+    // Notes save
+    const notes = document.getElementById("notes");
+    notes.value = localStorage.getItem("notes") || "";
+    notes.oninput = () => {
+        localStorage.setItem("notes", notes.value);
+    };
+
+    // Random sites
+    const sites = [
+        "https://neal.fun",
+        "https://pointerpointer.com",
+        "https://zoomquilt.org",
+        "https://geoguessr.com",
+        "https://radio.garden"
+    ];
+
+    function randomSite() {
+        window.location = sites[Math.floor(Math.random() * sites.length)];
+    }
+
+    // Wooper clicker
+    let score = localStorage.getItem("wooperScore") || 0;
+    document.getElementById("score").innerText = score;
+
+    function clickWooper() {
+        score++;
+        document.getElementById("score").innerText = score;
+        localStorage.setItem("wooperScore", score);
+    }
+
+    // Theme toggle
+    let dark = true;
+    function toggleTheme() {
+        dark = !dark;
+        document.body.style.color = dark ? "white" : "black";
+        document.body.style.background = dark ? "" : "#f0f0f0";
+    }
+
+    updateClock();
+</script>
+
+</body>
+</html>
